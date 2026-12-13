@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Great Circle: a globe of every country, capital and the distances between them</title>
+  <meta name="description" content="An interactive 3D globe. Find any country and its capital, see oceans and mountains, and measure the great-circle distance between two countries.">
+  <meta name="theme-color" content="#0b1a33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="style-satellite">
+  <canvas id="globe" tabindex="0" aria-label="Interactive globe. Drag to turn it, scroll to zoom, click a country to select it."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="tip" hidden></div>
+
+  <header class="mast">
+    <h1>Great Circle</h1>
+    <p>Every country and capital on a turning Earth. Choose two to measure the distance between them.</p>
+  </header>
+
+  <aside class="route" id="route" aria-label="Route between two countries">
+    <section class="leg leg-from">
+      <label class="leg-name" for="q-from"><span class="pin-mark" aria-hidden="true"></span>From</label>
+      <div class="search">
+        <input id="q-from" type="search" placeholder="Search a country or capital" autocomplete="off" spellcheck="false"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="list-from">
+        <ul id="list-from" class="results" role="listbox" hidden></ul>
+      </div>
+      <div class="place" id="place-from"></div>
+    </section>
+
+    <section class="course" id="course" aria-live="polite"></section>
+
+    <section class="leg leg-to">
+      <label class="leg-name" for="q-to"><span class="pin-mark" aria-hidden="true"></span>To</label>
+      <div class="search">
+        <input id="q-to" type="search" placeholder="Search a country or capital" autocomplete="off" spellcheck="false"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="list-to">
+        <ul id="list-to" class="results" role="listbox" hidden></ul>
+      </div>
+      <div class="place" id="place-to"></div>
+    </section>
+
+    <div class="route-actions">
+      <button type="button" id="swap">Swap</button>
+      <button type="button" id="clear">Clear route</button>
+    </div>
+    <p class="hint" id="hint"></p>
+
+    <section class="nearby" id="nearby" hidden>
+      <h2 id="nearby-title">Closest capitals</h2>
+      <ol id="nearby-list"></ol>
+      <label class="check"><input type="checkbox" id="near-arcs"> Draw them on the globe</label>
+    </section>
+  </aside>
+
+  <nav class="instruments" aria-label="Map settings">
+    <div class="seg" role="radiogroup" aria-label="Map style">
+      <button type="button" role="radio" aria-checked="true" data-style="satellite">Satellite</button>
+      <button type="button" role="radio" aria-checked="false" data-style="political">Political</button>
+      <button type="button" role="radio" aria-checked="false" data-style="terrain">Terrain</button>
+    </div>
+    <button type="button" class="tool" id="layers-btn" aria-expanded="false" aria-controls="layers">Layers</button>
+    <button type="button" class="tool" id="home-btn" title="Show the whole globe">Whole globe</button>
+
+    <div class="layers" id="layers" hidden>
+      <fieldset>
+        <legend>Show on the globe</legend>
+        <label class="check"><input type="checkbox" data-layer="borders" checked> Borders</label>
+        <label class="check"><input type="checkbox" data-layer="countries" checked> Country names</label>
+        <label class="check"><input type="checkbox" data-layer="capitals" checked> Capitals</label>
+        <label class="check"><input type="checkbox" data-layer="mountains" checked> Mountains</label>
+        <label class="check"><input type="checkbox" data-layer="oceans" checked> Oceans and seas</label>
+        <label class="check"><input type="checkbox" data-layer="grid"> Latitude and longitude</label>
+        <label class="check"><input type="checkbox" data-layer="atmosphere" checked> Atmosphere</label>
+      </fieldset>
+      <label class="range" for="exag">Mountain height <output id="exag-out">14×</output></label>
+      <input type="range" id="exag" min="0" max="40" step="1" value="14">
+      <label class="check"><input type="checkbox" id="spin"> Turn the globe slowly</label>
+      <div class="downloads">
+        <a href="download/distances_km.csv" download>Download every capital-to-capital distance (CSV)</a>
+        <a href="download/Interactive_Globe.blend" download>Download the Blender version (.blend, 20 MB)</a>
+      </div>
+      <p class="credits">Borders, capitals and peaks from Natural Earth. Imagery and elevation from NASA Blue Marble.
+        Distances are great-circle distances between capitals on a sphere of radius 6,371 km.</p>
+    </div>
+  </nav>
+
+  <div class="loading" id="loading" role="status">Loading the map…</div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

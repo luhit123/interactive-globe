@@ -1,0 +1,9 @@
+.claude/
+.DS_Store
+__pycache__/
+# build outputs; the published copies live in assets/, download/ and previews/
+/build/
+/Interactive_Globe.blend
+/Interactive_Globe.blend1
+/distances_km.csv
+/previews/*.png
